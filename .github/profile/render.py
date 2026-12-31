@@ -181,7 +181,7 @@ def stream(i,edge,sha):
         return ''.join(pts)
     count=math.ceil((merge+12)/17)
     dx=(merge+12)/count
-    emit('<g transform="scale({scale*.1:.6f} .1)" fill="none" stroke="currentColor"><g class="strands">')
+    emit(f'<g transform="scale({scale*.1:.6f} .1)" fill="none" stroke="currentColor"><g class="strands">')
     still=[]
     for lane in range(2):
         path=curve(0,lane)
@@ -275,6 +275,11 @@ assert len([v for v in svg.iter() if v.get('id')=='activity'][0].findall('{http:
 assert b'@keyframes' not in static and b'<animate' not in static
 for file in (static,source):
     doc=ET.fromstring(file)
+    # XML parsing alone does not validate SVG transform expressions.
+    for node in doc.iter():
+        transform=node.get("transform", "")
+        if "{" in transform or "}" in transform:
+            raise ValueError(f"Unresolved SVG transform: {transform}")
     ids=[n.get('id') for n in doc.iter() if n.get('id')]
     assert len(ids)==len(set(ids)) and all((href.startswith('#') and href[1:] in ids) or href.startswith('data:image/png;base64,') for n in doc.iter() if (href:=n.get('{http://www.w3.org/1999/xlink}href')))
     assert not any(e.tag.endswith(('script','foreignObject')) for e in doc.iter())

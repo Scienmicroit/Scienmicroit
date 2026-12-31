@@ -84,10 +84,11 @@ def footer(here,now,levels,total):
     frac = year_progress(now)
     star = base64.b64encode((here/'star.png').read_bytes()).decode()
     a=['<g id="activity">']
+    first = min(levels)
     for day in sorted(levels):
         x,y=coordinates(day,today)
         # Skip a truncated label at the right edge of the rolling calendar.
-        if day.day==1 and x<=850:
+        if (day.day == 1 or (day == first and day.day <= 10)) and x <= 850:
             a.append(f'<text class="cap" x="{x-5}" y="581">{day:%b}</text>')
         a.append(f'<rect x="{x-5.75}" y="{y-5.75}" width="11.5" height="11.5" rx="2.3" fill="var(--l{levels[day]})"/>')
     w=round(434*frac,2)
