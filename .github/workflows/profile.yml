@@ -1,0 +1,45 @@
+name: Refresh profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4,10,16,22 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/profile/**'
+      - '.github/workflows/profile.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-images
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check calendar and project selection
+        run: python3 -B .github/profile/test_profile.py
+      - name: Render both images from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/profile/render.py "$RUNNER_TEMP/images"
+      - name: Publish only the validated images
+        run: |
+          if git ls-remote --exit-code --heads origin output; then
+            git fetch --depth=1 origin refs/heads/output
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan output
+          fi
+          cp "$RUNNER_TEMP/images/"*.svg .
+          git add -- Scienmicroit.svg Scienmicroit-still.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh profile images'
+          git push origin HEAD:refs/heads/output
