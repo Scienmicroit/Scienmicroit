@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="920" height="750" viewBox="0 0 920 750" role="img" aria-labelledby="title desc" xml:lang="en">
 <title id="title">Scienmicroit // git log</title>
-<desc id="desc">Five projects. 120 contributions in the 365 days through 2027-01-01. Year progress as of 2027-01-01 05:51 UTC+8. The cursor marks the local commit time (UTC+8). Binary digits encode the commit ID. Daily-Question v3.0.5, c7ae32e0 on 2026-12-22. anchorback-motion v1.0.7, 5fba5911 on 2026-12-31. dsh-visual-response v1.6.4, d67fbc4e on 2026-12-31. slap-that-peach init, 725b8cef on 2026-12-28. dsh-remember-sidebar-pins v0.2.1, f92e65c9 on 2026-12-30.</desc>
+<desc id="desc">Five projects. 120 contributions in the 365 days through 2027-01-01. Year progress as of 2027-01-01 10:43 UTC+8. The cursor marks the local commit time (UTC+8). Binary digits encode the commit ID. Daily-Question v3.0.5, c7ae32e0 on 2026-12-22. anchorback-motion v1.0.7, 5fba5911 on 2026-12-31. dsh-visual-response v1.6.4, d67fbc4e on 2026-12-31. slap-that-peach init, 725b8cef on 2026-12-28. dsh-remember-sidebar-pins v0.2.1, f92e65c9 on 2026-12-30.</desc>
 <metadata>Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) JetBrainsMono-Italic[wght].ttf: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -335,12 +335,12 @@ text {font:500 20px JB,"SFMono-Regular",Consolas,monospace;fill:var(--text);font
       <radialGradient id="sun"><stop stop-color="var(--gold)" stop-opacity=".56" /><stop offset="1" stop-color="var(--gold)" stop-opacity="0" /></radialGradient>
     </defs>
     <path d="M0 0H434" stroke="var(--line)" stroke-width="5" stroke-linecap="round" />
-    <rect class="track" y="-2.5" width="0.29" height="5" rx="2.5" fill="url(#annual)" />
-    <g class="comet" transform="translate(0.29 0)">
+    <rect class="track" y="-2.5" width="0.53" height="5" rx="2.5" fill="url(#annual)" />
+    <g class="comet" transform="translate(0.53 0)">
       <ellipse rx="25" ry="22" fill="url(#sun)" />
       <g class="star"><image x="-12" y="-12" width="24" height="24" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAC6ADAAQAAAABAAAACwAAAACBvloGAAAAp0lEQVQYGWNgwAIa7Mz+YxHGFAIp/P9/039sGpgwleMWYUE3of5gDVh1/UxGBoZ0VOewgGRgCuBm3miFaAj5ChFy5WFoTId6A+bO/9fN/2PgSdpw9wPtggCQBrDVMAEQvfsLQ+MaboaGQ6fA6lA9qFGNrBSDjaoY6la4+9CUgz0IdgLQM43p3GBpsLXgkOBmqAd70uw/SAysGKQC2W0gPsydDAyI4AMAyKJQgy0FYfMAAAAASUVORK5CYII=" /></g>
     </g></g>
-    <text class="value percent" text-anchor="end" x="884" y="727" style="font-size:20px">0.07%</text>
+    <text class="value percent" text-anchor="end" x="884" y="727" style="font-size:20px">0.12%</text>
 <g class="orange" fill="currentColor"><g transform="translate(860 628)">
             </g></g><g class="mint" fill="currentColor"><g transform="translate(876 656)">
             </g></g><g class="violet" fill="currentColor"><g transform="translate(876 656)">
