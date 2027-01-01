@@ -1,10 +1,27 @@
 import datetime as dt
 import unittest
+from xml.etree import ElementTree as ET
 
+import cameo
 from data import ZONE, coordinates, project_row, year_progress
 
 
 class ProfileTest(unittest.TestCase):
+    def test_minute_cameo(self):
+        hashes = ['00000001', '12345678', '90abcdef', 'fedcba98', 'ffffffff']
+        rows = [(None, None, sha, None) for sha in hashes]
+        scene = cameo.scene(rows, [5, 108, 380, 550, 786])
+        root = ET.fromstring(f'<svg xmlns:xlink="http://www.w3.org/1999/xlink">{scene}</svg>')
+        digits = [t for t in root.iter('text') if t.get('class', '').startswith('digit ')]
+        bits = ''.join(t.text for t in digits)
+        self.assertEqual(len(bits), 96)
+        self.assertEqual(int(bits, 2).to_bytes(12, 'big'), b'Scienmicroit')
+        grain = root.findall('.//g[@class="grain"]/text')
+        self.assertEqual([t.text for t in grain], [f'{int(h, 16):032b}' * 5 for h in hashes] * 6)
+        css = cameo.style()
+        self.assertIn('animation-duration:60s', css)
+        self.assertIn('minutes 3932160s steps(65536,end)', css)
+
     def test_calendar(self):
         for today in (dt.date(2027, 1, 1), dt.date(2028, 2, 29), dt.date(2028, 12, 31)):
             cells = {coordinates(today - dt.timedelta(days=d), today) for d in range(365)}

@@ -1,0 +1,49 @@
+<defs>
+  <radialGradient id="skyFade" r=".75"><stop stop-color="var(--field)"/><stop offset="1" stop-color="var(--bottom)"/></radialGradient>
+  <radialGradient id="aura"><stop stop-color="var(--teal)" stop-opacity=".2"/><stop offset="1" stop-color="var(--teal)" stop-opacity="0"/></radialGradient>
+  <linearGradient id="vanish"><stop stop-color="white" stop-opacity="0"/><stop offset=".14" stop-color="white"/><stop offset=".62" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <mask id="edge-fade" maskUnits="userSpaceOnUse" x="0" y="-900" width="3060" height="1800"><rect y="-900" width="3060" height="1800" fill="url(#vanish)"/></mask>
+  <g id="ghost" stroke="currentColor" fill="none" mask="url(#edge-fade)">
+   <use xlink:href="#strand20" opacity=".07" stroke-width="90"/>
+   <use xlink:href="#strand20" opacity=".7" stroke-width="17" stroke-dasharray="12 23"/>
+   <use xlink:href="#strand21" opacity=".53" stroke-width="15" stroke-dasharray="18 25"/>
+  </g>
+  <path id="glint" d="M-2-11h4v6h3v3h6v4H5v3H2v6h-4V5h-3V2h-6v-4h6v-3h3Z"/>
+  <path id="invertocat" d="[[PATH]]" transform="[[FIT]]"/>
+  <linearGradient id="logoInk">
+    <stop stop-color="var(--catLeft)"/><stop offset=".5" stop-color="var(--catMid)"/><stop offset="1" stop-color="var(--catRight)"/>
+  </linearGradient>
+  <linearGradient id="shineBar">
+    <stop stop-color="var(--scan)" stop-opacity="0"/><stop offset=".6" stop-color="var(--scan)" stop-opacity=".42"/><stop offset="1" stop-color="var(--scan)" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="tailGold" x2="0" y2="1">
+    <stop stop-color="var(--gold)" stop-opacity="0"/><stop offset="1" stop-color="var(--gold)" stop-opacity=".9"/>
+  </linearGradient>
+  <mask id="markMask" maskUnits="userSpaceOnUse" x="244" y="109" width="432" height="422">
+    <use xlink:href="#invertocat" fill="white" stroke="black" stroke-width="4.6" stroke-linejoin="round"/>
+  </mask>
+</defs>
+<g class="night">
+  <rect x="2" y="91" width="916" height="457" fill="url(#skyFade)"/>
+  <ellipse cx="422" cy="320" rx="294" ry="221" fill="url(#aura)" opacity=".46"/>
+  <use xlink:href="#ghost" transform="translate(12 326) scale(.085 .16)" class="mint"/>
+  <use xlink:href="#ghost" transform="translate(908 326) scale(-.085 .16)" class="violet"/>
+  [[SKY]]
+</g>
+<g class="mark-fill">
+  <use xlink:href="#invertocat" fill="url(#logoInk)" fill-opacity=".24" stroke="url(#logoInk)" stroke-opacity=".09" stroke-width="3" stroke-linejoin="round"/>
+  <use xlink:href="#invertocat" fill="none" stroke="url(#logoInk)" stroke-opacity=".64" stroke-width=".36"/>
+  <g mask="url(#markMask)">
+    <g class="grain" opacity="var(--bitStrength)">[[CODE]]</g>
+    <g class="scan"><rect x="489" y="128" width="114" height="384" transform="skewX(-15)" fill="url(#shineBar)"/></g>
+  </g>
+</g>
+<g transform="translate(460 326)">
+  <g class="satellite">
+    <g class="orbit">
+      <path d="M164 -119 A203 203 0 0 1 204.5 0H201.5A202 202 0 0 0 164 -119Z" fill="url(#tailGold)"/>
+      <g fill="var(--gold)"><circle cx="200" cy="-35" r="2.6"/><circle cx="194" cy="-60" r="1.9" opacity=".78"/><circle cx="184" cy="-86" r="1.6" opacity=".5"/></g>
+      <g transform="translate(203 0)"><circle r="29" fill="url(#sun)"/><use xlink:href="#meter-star"/></g>
+    </g>
+  </g>
+</g>

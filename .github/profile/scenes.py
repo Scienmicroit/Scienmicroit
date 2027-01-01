@@ -106,7 +106,7 @@ def footer(here,now,levels,total):
     <g class="beam"><rect x="-21" y="-2.5" rx="2.5" width="22" height="5" fill="url(#tail)"/></g>
     <g class="comet" transform="translate({w} 0)">
       <ellipse rx="25" ry="22" fill="url(#sun)"/>
-      <g class="star"><image x="-12" y="-12" width="24" height="24" style="image-rendering:pixelated" xlink:href="data:image/png;base64,{star}"/></g>
+      <g class="star"><image id="meter-star" x="-12" y="-12" width="24" height="24" style="image-rendering:pixelated" xlink:href="data:image/png;base64,{star}"/></g>
     </g></g>
     <text class="value percent" text-anchor="end" x="884" y="727" style="font-size:20px">{frac:.2%}</text>''')
     return "".join(a)

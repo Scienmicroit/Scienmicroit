@@ -1,0 +1,37 @@
+#cameo {display:none}
+svg {--catLeft:#007c72;--catMid:#2361bf;--catRight:#6743be;--field:#e6f3fc;--frost:#123989;--scan:#187ec8;--bitStrength:.64}
+@media(prefers-color-scheme:dark) {
+ svg {--catLeft:#54fbd1;--catMid:#74c4ff;--catRight:#c09aff;--field:#12213a;--frost:#d9faff;--scan:#bcfffa;--bitStrength:.69}
+}
+@property --minute {syntax:"&lt;number&gt;";inherits:true;initial-value:0}
+@property --egg-seed {syntax:"&lt;number&gt;";inherits:true;initial-value:[[SEED]]}
+@property --egg-start {syntax:"&lt;time&gt;";inherits:true;initial-value:21s}
+@keyframes minutes {from{--minute:0}to{--minute:65536}}
+@media(prefers-reduced-motion:no-preference) {
+ /* A shared per-load seed and a stepped minute index keep every layer in phase. */
+ @supports (opacity:random(0,1)) {svg {--egg-seed:random(0,6.283185)}}
+ svg {
+    animation:minutes [[CLOCK]] steps(65536,end) infinite;
+    --egg-start:calc(2.5s + 50.75s * mod(sin(var(--egg-seed) + 12.9898 * var(--minute)) * 43758.5453, 1))
+ }
+ #cameo {display:inline;pointer-events:none}
+ .name,.prompt,.night,.mark-fill,.satellite,.orbit,.digit,.scan {
+    animation-duration:[[PERIOD]];animation-delay:calc(var(--egg-start) + var(--late,0s));animation-timing-function:ease-in-out;animation-iteration-count:infinite
+ }
+ .name {animation-name:encodeName}
+ .prompt {animation-name:encodePrompt}
+ .night {animation-name:openSky;opacity:0}
+ .mark-fill {animation-name:etch;opacity:0}
+ .satellite {animation-name:orbitLight;opacity:0}
+ .orbit {animation-name:orbit;animation-timing-function:linear}
+ .scan {animation-name:sweep}
+ .digit {animation-name:deliver;font-size:19px;font-weight:700;text-anchor:middle;opacity:0;fill:var(--ink)}
+ .digit.mint {--ink:var(--catLeft)}
+ .digit.violet {--ink:var(--catRight)}
+ .digit.blue {--ink:var(--catMid)}
+ .sparkle {fill:currentColor;animation:twink 1.59s ease-in-out infinite alternate}
+ .grain {animation:glide 12s infinite linear}
+}
+@keyframes twink {from{opacity:.22;transform:scale(.57)}to{opacity:.95;transform:scale(1.14)}}
+@keyframes glide {from{transform:translateX(0)}to{transform:translateX(-192px)}}
+.grain text {font-size:10px;font-weight:550;fill:var(--frost);letter-spacing:0}

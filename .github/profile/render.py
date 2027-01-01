@@ -3,6 +3,7 @@ from html import escape
 import base64,datetime,math,random,sys
 from xml.etree import ElementTree as ET
 from data import PROJECTS, ZONE, get_profile, project_row, read_calendar
+import cameo
 from scenes import branch, boot, icon, footer, dust, resonance
 from math import sin,cos,tau
 here=Path(__file__).parent
@@ -88,6 +89,7 @@ emit(f'@keyframes normal{{0%,100%{{opacity:1}} {pc(.55)}{{opacity:0}} {pc(2.57+1
 gate('secret',.55+18*.041,2.57)
 emit(f'@keyframes noise{{0%{{opacity:1}} {pc(.041)},100%{{opacity:0}}}}')
 emit((here/'style.css').read_text())
+emit(cameo.style())
 emit('''</style>
 <defs>
   <linearGradient id="base" x2=".18" y2="1"><stop stop-color="var(--top)"/><stop offset="1" stop-color="var(--bottom)"/></linearGradient>
@@ -253,11 +255,13 @@ emit(footer(here,now,levels,total))
 emit(dust(rows,colors,now.date(),levels))
 emit('</g>')
 emit(boot(colors,edges))
+emit(cameo.scene(rows, edges))
 emit('</svg>')
 source='\n'.join(svg).encode()
 ET.register_namespace('','http://www.w3.org/2000/svg')
 ET.register_namespace('xlink','http://www.w3.org/1999/xlink')
 svg=ET.fromstring(source)
+svg.remove(svg.find('./*[@id="cameo"]'))
 for node in list(svg.iter()):
     for child in list(node):
         if {'flow','noise','secret','active','trace','splash','spark','sync','ring','hit','ripple','lit','beam','transit','morph','icon'}.intersection(child.get('class','').split()) or 'animate' in child.tag:
@@ -272,7 +276,7 @@ for node in list(svg.iter()):
 
 static=ET.tostring(svg,encoding='utf-8')
 assert len([v for v in svg.iter() if v.get('id')=='activity'][0].findall('{http://www.w3.org/2000/svg}rect'))==365
-assert b'@keyframes' not in static and b'<animate' not in static
+assert b'@keyframes' not in static and b'<animate' not in static and b'id="cameo"' not in static
 for file in (static,source):
     doc=ET.fromstring(file)
     # XML parsing alone does not validate SVG transform expressions.
